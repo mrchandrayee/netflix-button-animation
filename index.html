@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#25232f">
+  <title>Netflix Button Animation — HTML & CSS</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main class="tutorial">
+  <h1><span>Netflix Button Animation</span><br>Using HTML CSS</h1>
+
+  <section class="demo-frame" aria-label="Netflix button animation demo">
+    <div class="demo-stage">
+      <button class="netflix-button" id="netflixButton" type="button"
+        aria-label="Netflix button, hover or focus to animate">
+        <span class="button-label" data-text="NETFLIX">NETFLIX</span>
+        <span class="scan-lines" aria-hidden="true"></span>
+      </button>
+      <p class="hint" id="hint">HOVER TO ANIMATE</p>
+    </div>
+  </section>
+
+  <section class="code-grid" aria-label="Source code preview">
+    <article class="code-panel html-panel">
+      <div class="code-title"><span class="traffic"><i></i><i></i><i></i></span><b class="html-badge">5</b>index.html</div>
+      <pre><code><tag>&lt;button</tag> <attr>class</attr>=<str>"netflix-btn"</str><tag>&gt;</tag>
+  <tag>&lt;span</tag> <attr>class</attr>=<str>"btn-text"</str><tag>&gt;</tag>
+    NETFLIX
+  <tag>&lt;/span&gt;</tag>
+  <tag>&lt;span</tag> <attr>class</attr>=<str>"scan-lines"</str><tag>&gt;</tag>
+  <tag>&lt;/span&gt;</tag>
+<tag>&lt;/button&gt;</tag></code></pre>
+    </article>
+    <article class="code-panel css-panel">
+      <div class="code-title"><span class="traffic"><i></i><i></i><i></i></span><b class="css-badge">3</b>style.css</div>
+      <pre><code><sel>.netflix-btn</sel> {
+  background: #17151e;
+  color: #e50914;
+  border: 0;
+  letter-spacing: 3px;
+  transition: .35s ease;
+}
+<sel>.netflix-btn:hover</sel> {
+  color: #fff;
+  background: #e50914;
+  box-shadow: 0 0 30px #e50914;
+}
+<sel>.netflix-btn:hover::before</sel> {
+  animation: scan .5s ease;
+}</code></pre>
+    </article>
+  </section>
+
+  <footer class="creator">
+    <div class="creator-info">
+      <div class="avatar">CS</div>
+      <strong>CODING.STELLA</strong>
+    </div>
+    <div class="social-actions">
+      <button type="button" id="likeButton"><span>♥</span><small>LIKE</small></button>
+      <button type="button" id="saveButton"><span>▮</span><small>SAVE</small></button>
+      <button type="button" id="shareButton"><span>➤</span><small>SHARE</small></button>
+    </div>
+  </footer>
+  <p class="toast" id="toast" role="status" aria-live="polite"></p>
+</main>
+<script src="script.js"></script>
+</body>
+</html>

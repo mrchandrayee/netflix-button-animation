@@ -1,0 +1,43 @@
+*{box-sizing:border-box}
+:root{font-family:Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif;color:#f5f3f8;background:#25232f;--netflix:#e50914}
+html,body{margin:0;min-width:320px;min-height:100%;background:#25232f}
+body{display:flex;justify-content:center}
+.tutorial{width:min(720px,100%);min-height:100vh;padding:27px 6.8% 15px;display:flex;flex-direction:column;background:#25232f}
+h1{margin:0 0 17px;font-size:clamp(22px,4.4vw,30px);line-height:1.27;letter-spacing:-.035em;font-weight:760;color:#f5f3f7}
+h1 span{color:#62df8a}
+.demo-frame{height:clamp(190px,31vh,250px);border:1px solid #bcb8c8;padding:10px;margin-bottom:10px}
+.demo-stage{height:100%;position:relative;display:grid;place-items:center;background:#1e1c28;overflow:hidden}
+.netflix-button{--glow:0 0 0 transparent;position:relative;isolation:isolate;width:clamp(112px,22vw,142px);height:44px;padding:0 14px;border:0;border-radius:5px;background:#17151e;color:#e50914;cursor:pointer;overflow:hidden;letter-spacing:2.7px;font:500 12px/1 ui-sans-serif,system-ui,sans-serif;box-shadow:var(--glow);transition:background .35s ease,color .3s ease,box-shadow .35s ease,transform .3s ease}
+.netflix-button:before,.netflix-button:after{content:"";position:absolute;z-index:-1;inset:0;pointer-events:none}
+.netflix-button:before{background:repeating-linear-gradient(90deg,transparent 0 4px,#ff2632 4px 5px,transparent 5px 9px);opacity:0;transform:scaleX(.3);transition:opacity .2s,transform .35s}
+.netflix-button:after{inset:-40% -20%;background:linear-gradient(110deg,transparent 35%,#ffffff40 48%,transparent 60%);transform:translateX(-120%);transition:transform .65s ease}
+.button-label{position:relative;z-index:2;display:inline-block;white-space:nowrap;transition:letter-spacing .35s ease,transform .35s ease}
+.scan-lines{position:absolute;z-index:1;inset:0;pointer-events:none;opacity:0;background:repeating-linear-gradient(90deg,transparent 0 5px,#ff626a 5px 6px,transparent 6px 10px);transform:scaleX(.2);transition:opacity .18s,transform .3s}
+.netflix-button:hover,.netflix-button:focus-visible,.netflix-button.is-active{outline:none;background:#e50914;color:#fff;box-shadow:0 0 12px #e50914aa,0 0 29px #e5091488,0 0 58px #e5091444;transform:translateY(-1px)}
+.netflix-button:hover:before,.netflix-button:focus-visible:before,.netflix-button.is-active:before{opacity:.72;transform:scaleX(1);animation:stripe-flicker .52s steps(2,end) both}
+.netflix-button:hover:after,.netflix-button:focus-visible:after,.netflix-button.is-active:after{transform:translateX(120%)}
+.netflix-button:hover .scan-lines,.netflix-button:focus-visible .scan-lines,.netflix-button.is-active .scan-lines{opacity:.42;transform:scaleX(1);animation:scan-lines .5s ease-out both}
+.netflix-button:hover .button-label,.netflix-button:focus-visible .button-label,.netflix-button.is-active .button-label{letter-spacing:3.4px;transform:scale(1.04)}
+@keyframes stripe-flicker{0%{clip-path:inset(0 0 80% 0);opacity:.2}20%{clip-path:inset(12% 0 62% 0);opacity:1}45%{clip-path:inset(48% 0 28% 0);opacity:.8}70%{clip-path:inset(70% 0 8% 0);opacity:1}100%{clip-path:inset(0);opacity:.35}}
+@keyframes scan-lines{0%{transform:scaleX(.15);opacity:0}35%{opacity:.75}100%{transform:scaleX(1);opacity:.3}}
+.hint{position:absolute;bottom:9px;margin:0;color:#777481;font-size:7px;letter-spacing:2px;pointer-events:none}
+.code-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.code-panel{height:clamp(175px,29vh,225px);min-width:0;border:1px solid #bcb8c8;border-radius:4px;background:#25232f;overflow:hidden}
+.code-title{height:27px;display:flex;align-items:center;gap:7px;padding:0 8px;color:#dedbe5;font-size:8px;border-bottom:1px solid #625e6c}
+.traffic{display:flex;gap:4px;margin-right:3px}.traffic i{width:7px;height:7px;border-radius:50%;background:#ff5d56}.traffic i:nth-child(2){background:#ffbd2e}.traffic i:nth-child(3){background:#28c840}
+.html-badge,.css-badge{width:13px;height:13px;display:grid;place-items:center;color:#fff;font-size:8px;border-radius:2px}
+.html-badge{background:#e86f34}.css-badge{background:#2874d4}
+pre{margin:0;padding:9px 8px;color:#ded9e7;font:clamp(6px,.88vw,8px)/1.65 ui-monospace,SFMono-Regular,Menlo,monospace;white-space:pre;overflow:auto}
+tag{color:#e99abb}attr{color:#9bd7a6}str{color:#e5d78f}sel{color:#8edbd5}
+.creator{display:flex;align-items:center;justify-content:space-between;padding-top:14px;margin-top:auto}
+.creator-info{display:flex;align-items:center;gap:9px}
+.avatar{width:34px;height:34px;border:2px solid #d6f0ff;border-radius:50%;display:grid;place-items:center;background:linear-gradient(145deg,#65d3ed,#2863a2 60%,#283b75);font-size:9px;font-weight:850;box-shadow:0 0 0 2px #59617c}
+.creator-info strong{font-size:9px;letter-spacing:.035em}
+.social-actions{display:flex;gap:15px}
+.social-actions button{padding:0;border:0;background:none;color:#f1eff5;display:flex;flex-direction:column;align-items:center;gap:3px;cursor:pointer}
+.social-actions button span{font-size:18px;line-height:1;color:#c9e9fb;transition:transform .2s,color .2s}
+.social-actions button small{font-size:7px;font-weight:750}
+.social-actions button.active span{color:#ff8ea6;transform:scale(1.18)}
+.toast{height:10px;margin:2px 0 0;text-align:right;color:#a6d52e;font-size:7px}
+@media(max-width:480px){.tutorial{padding:21px 5% 12px}h1{font-size:22px}.demo-frame{height:205px}.code-grid{gap:6px}.code-panel{height:180px}.code-title{padding:0 5px;font-size:7px}pre{padding:7px 5px;font-size:6px}.creator{padding-top:10px}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
